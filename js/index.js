@@ -1,15 +1,10 @@
 function toggleMenu() {
-  var menu = document.getElementById('menu');
-  var bar = document.getElementById('menu-icon');
+  const menu = document.getElementById('menu');
+  const menuButton = document.getElementById('menu-icon');
+  const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
 
-  if(menu.style.display === "flex"){
-      menu.style.display = "none";
-      bar.style.backgroundColor = "transparent";
-  }
-  else{
-      menu.style.display = "flex";
-      bar.style.backgroundColor = "gray";
-  }
+  menu.style.display = isOpen ? 'none' : 'flex';
+  menuButton.setAttribute('aria-expanded', String(!isOpen));
 }
 
 //Scroll Reveal
@@ -47,21 +42,31 @@ var swiper = new Swiper(".mySwiper", {
   },
 });
 
-//Sign In Modal
-var modal = document.getElementById('signInModal');
-var btn = document.getElementById("signInBtn");
-var span = document.getElementsByClassName("close")[0];
+// Contact form modal
+const modal = document.getElementById('contactModal');
+const contactFormButton = document.getElementById('contactFormButton');
+const closeModalButton = modal.querySelector('.close');
 
-btn.onclick = function() {
-  modal.style.display = "block";
+function closeContactModal() {
+  modal.setAttribute('aria-hidden', 'true');
+  contactFormButton.focus();
 }
 
-span.onclick = function() {
-  modal.style.display = "none";
-}
+contactFormButton.addEventListener('click', () => {
+  modal.setAttribute('aria-hidden', 'false');
+  closeModalButton.focus();
+});
 
-window.onclick = function(event) {
-  if (event.target == modal) {
-    modal.style.display = "none";
+closeModalButton.addEventListener('click', closeContactModal);
+
+window.addEventListener('click', event => {
+  if (event.target === modal) {
+    closeContactModal();
   }
-}
+});
+
+window.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && modal.getAttribute('aria-hidden') === 'false') {
+    closeContactModal();
+  }
+});

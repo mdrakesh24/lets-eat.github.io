@@ -19,7 +19,7 @@
 
 <body>
     <header>
-        <a class="logo" href="#"><i class='bx bx-restaurant'></i> Let's <span>Eat</span></a>
+        <a class="logo" href="#home"><i class='bx bx-restaurant'></i> Let's <span>Eat</span></a>
 
         <ul id="menu">
             <li><a href="#home">Home</a></li>
@@ -30,9 +30,9 @@
         </ul>
 
         <div class="bar">
-            <a href="#"><i class='bx bx-search'></i></a>
+            <a href="./menu.html#search" aria-label="Search menu"><i class='bx bx-search'></i></a>
             <a href="#"><i class='bx bx-cart-alt'></i></a>
-            <div class="bx bx-menu" id="menu-icon" onclick="toggleMenu()"></div>
+            <button class="bx bx-menu" id="menu-icon" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="menu" onclick="toggleMenu()"></button>
         </div>
     </header>
 
@@ -40,92 +40,35 @@
         <div class="wrapper swiper-wrapper">
             <div class="slide swiper-slide">
                 <img src="./image/back1.jpg" alt="" class="image">
-                <div class="image-data">
-                    <h1>Let's <span id="st">Meet</span>, <span id="nd">Eat</span>,<br>and <span
-                            id="rd">Celebrate!</span>
-                    </h1>
-                    <p>Where culinary delights meet exceptional service. <br> Taste the difference at our restaurant–your palate's perfect destination</p>
-                    <br>
-                    <div class="btn">
-                        <a href="#food"><button>Order Now</button></a>
-                        <a href="#"><button>Log In</button></a>
-                    </div>
-                </div>
             </div>
 
             <div class="slide swiper-slide">
                 <img src="./image/back2.jpg" alt="" class="image">
-                <div class="image-data">
-                    <h1>Let's <span id="st">Meet</span>, <span id="nd">Eat</span>,<br>and <span
-                            id="rd">Celebrate!</span>
-                    </h1>
-                    <p>Where culinary delights meet exceptional service. <br> Taste the difference at our restaurant–your palate's perfect destination</p>
-                    <br>
-                    <div class="btn">
-                        <a href="#food"><button>Order Now</button></a>
-                        <a href="#"><button>Log In</button></a>
-                    </div>
-                </div>
             </div>
 
             <div class="slide swiper-slide">
                 <img src="./image/back3.jpg" alt="" class="image">
-                <div class="image-data">
-                    <h1>Let's <span id="st">Meet</span>, <span id="nd">Eat</span>,<br>and <span
-                            id="rd">Celebrate!</span>
-                    </h1>
-                    <p>Where culinary delights meet exceptional service. <br> Taste the difference at our restaurant–your palate's perfect destination</p>
-                    <br>
-                    <div class="btn">
-                        <a href="#food"><button>Order Now</button></a>
-                        <a href="#"><button>Log In</button></a>
-                    </div>
-                </div>
             </div>
 
             <div class="slide swiper-slide">
                 <img src="./image/back4.jpg" alt="" class="image">
-                <div class="image-data">
-                    <h1>Let's <span id="st">Meet</span>, <span id="nd">Eat</span>,<br>and <span
-                            id="rd">Celebrate!</span>
-                    </h1>
-                    <p>Where culinary delights meet exceptional service. <br> Taste the difference at our restaurant–your palate's perfect destination</p>
-                    <br>
-                    <div class="btn">
-                        <a href="#food"><button>Order Now</button></a>
-                        <a href="#"><button>Log In</button></a>
-                    </div>
-                </div>
             </div>
 
             <div class="slide swiper-slide">
                 <img src="./image/back5.jpg" alt="" class="image">
-                <div class="image-data">
-                    <h1>Let's <span id="st">Meet</span>, <span id="nd">Eat</span>,<br>and <span
-                            id="rd">Celebrate!</span>
-                    </h1>
-                    <p>Where culinary delights meet exceptional service. <br> Taste the difference at our restaurant–your palate's perfect destination</p>
-                    <br>
-                    <div class="btn">
-                        <a href="#food"><button>Order Now</button></a>
-                        <a href="#"><button>Log In</button></a>
-                    </div>
-                </div>
             </div>
 
             <div class="slide swiper-slide">
                 <img src="./image/back6.jpg" alt="" class="image">
-                <div class="image-data">
-                    <h1>Let's <span id="st">Meet</span>, <span id="nd">Eat</span>,<br>and <span
-                            id="rd">Celebrate!</span>
-                    </h1>
-                    <p>Where culinary delights meet exceptional service. <br> Taste the difference at our restaurant–your palate's perfect destination</p>
-                    <br>
-                    <div class="btn">
-                        <a href="#food"><button>Order Now</button></a>
-                        <a href="#"><button>Log In</button></a>
-                    </div>
-                </div>
+            </div>
+        </div>
+        <div class="image-data">
+            <h1>Let's <span id="st">Meet</span>, <span id="nd">Eat</span>,<br>and <span id="rd">Celebrate!</span></h1>
+            <p>Where culinary delights meet exceptional service. <br> Taste the difference at our restaurant–your palate's perfect destination</p>
+            <br>
+            <div class="btn">
+                <a class="home-cta" href="#food">Order Now</a>
+                <a class="home-cta" href="./menu.html">Explore Menu</a>
             </div>
         </div>
         <div class="swiper-pagination"></div>
@@ -300,27 +243,39 @@
             <p><span>Help Us Improve</span></p>
             <p>Share your feedback and experience through the below link</p>
             <br>
-            <button id="signInBtn">Contact form</button>
+            <button id="contactFormButton">Send us a message</button>
         </div>
         
     </section>
 
-    <div id="signInModal" class="modal">
-        <span class="close">×</span>
-        <div class="modal-content">
-            <form action="submit">
-                <p>Name: <br> <input type="text" name="name" placeholder="Enter your Name"></p>
-                <p>Email: <br> <input type="email" name="email" id="email" placeholder="yourname@gmail.com"></p>
-                <p>Subject: <br> <select name="subject" id="subject">
-                        <option value="">Choose your Subject</option>
-                        <option value="order">Order Issue</option>
-                        <option value="refund">Money not refunded</option>
-                        <option value="delivery">Delivery not attepmted</option>
+    <div id="contactModal" class="modal" aria-hidden="true">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="contact-form-title">
+            <button class="close" type="button" aria-label="Close contact form">&times;</button>
+            <div class="contact-form-heading">
+                <p class="form-eyebrow">LET'S TALK</p>
+                <h2 id="contact-form-title">Get in touch</h2>
+                <p>Questions, feedback, or a reservation? Send us a message.</p>
+            </div>
+            <form class="contact-form" action="submit">
+                <label for="name">Name
+                    <input type="text" name="name" id="name" placeholder="Your name" autocomplete="name" required>
+                </label>
+                <label for="email">Email
+                    <input type="email" name="email" id="email" placeholder="you@example.com" autocomplete="email" required>
+                </label>
+                <label for="subject">Subject
+                    <select name="subject" id="subject" required>
+                        <option value="">Choose a subject</option>
+                        <option value="reservation">Reservation</option>
+                        <option value="menu">Menu question</option>
+                        <option value="feedback">Feedback</option>
                         <option value="other">Other</option>
                     </select>
-                </p>
-                <p>Massage: <br> <textarea name="message" id="message" placeholder="Your Message to Us"></textarea></p>
-                <p><input type="submit" value="Send"></p>
+                </label>
+                <label for="message">Message
+                    <textarea name="message" id="message" rows="4" placeholder="How can we help?" required></textarea>
+                </label>
+                <button class="form-submit" type="submit">Send message</button>
             </form>
         </div>
     </div>
