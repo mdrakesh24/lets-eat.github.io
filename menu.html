@@ -3,59 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
     <link rel="stylesheet" href="./css/menu.css">
     <title>Let's Eat | Menu</title>
 </head>
 <body>
     <header>
-        <a class="logo" href="#"><i class='bx bx-restaurant'></i> Let's <span>Eat</span></a>
+        <a class="logo" href="./index.html"><i class='bx bx-restaurant'></i> Let's <span>Eat</span></a>
 
         <ul id="menu">
             <li><a href="./index.html">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#food">Food</a></li>
-            <li><a href="#">Menu</a></li>
-            <li><a href="#contact">Contact Us</a></li>
+            <li><a href="./index.html#about">About</a></li>
+            <li><a href="./index.html#food">Food</a></li>
+            <li><a href="#food" aria-current="page">Menu</a></li>
+            <li><a href="./index.html#contact">Contact Us</a></li>
         </ul>
 
         <div class="bar">
-            <a href="#"><i class='bx bx-search'></i></a>
-            <a href="#"><i class='bx bx-cart-alt'></i></a>
-            <div class="bx bx-menu" id="menu-icon" onclick="toggleMenu()"></div>
+            <a href="#search" aria-label="Search menu"><i class='bx bx-search'></i></a>
+            <button class="bx bx-menu" id="menu-icon" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="menu" onclick="toggleMenu()"></button>
         </div>
     </header>
 
-    <div class="container">
+    <main class="container" id="food">
+        <section class="menu-intro" aria-labelledby="menu-title">
+            <p class="eyebrow">Fresh from our kitchen</p>
+            <h1 id="menu-title">Explore Our <span>Menu</span></h1>
+            <p>Find something delicious, made for your next meal.</p>
+        </section>
+
         <div class="search-bar">
-            <form action="submit">
-                <input type="search" name="search" id="search" placeholder="search dishes here">
-                <input type="submit" value="Search" id="submit">
+            <form id="search-form" role="search">
+                <label class="visually-hidden" for="search">Search dishes</label>
+                <input type="search" name="search" id="search" placeholder="Search dishes, e.g. biryani or pasta" autocomplete="off">
+                <button type="submit" id="submit"><i class='bx bx-search' aria-hidden="true"></i> Search</button>
             </form>
         </div>
-        <div class="card-holder">
-            <div class="card">
-                <img src="" alt="">
-                <h1></h1>
-                <p></p>
-            </div>
-            <div class="card">
-                <img src="" alt="">
-                <h1></h1>
-                <p></p>
-            </div>
-            <div class="card">
-                <img src="" alt="">
-                <h1></h1>
-                <p></p>
-            </div>
-            <div class="card">
-                <img src="" alt="">
-                <h1></h1>
-                <p></p>
-            </div>
-        </div>
-    </div>
+
+        <p class="price-note">Dish names and photos are provided by TheMealDB. Prices are sample menu prices in INR.</p>
+        <p class="menu-status" id="menu-status" role="status" aria-live="polite">Loading dishes…</p>
+        <div class="card-holder" id="meal-list" aria-busy="true"></div>
+    </main>
+
+    <footer class="menu-footer">
+        <a href="./index.html">← Back to Let's Eat</a>
+        <p>Powered by <a href="https://www.themealdb.com/" target="_blank" rel="noopener noreferrer">TheMealDB</a></p>
+    </footer>
 
     <script src="./js/menu.js"></script>
 </body>
